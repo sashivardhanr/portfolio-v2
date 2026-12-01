@@ -290,13 +290,30 @@ html.has-probe .probe-hud {
 }
 
 /* ───────── Hero ───────── */
-/* The inline transform centers the portrait and carries its shared light motion.
-   Fade in the original desktop offset as the viewport approaches md. */
-@media (width < 48rem) {
-  .hero-figure {
-    left: clamp(50%, calc(58% + (100vw - 48rem) * 0.5), 58%);
-    translate: clamp(-50%, calc((48rem - 100vw) * 1.5 - 50%), 0px);
-  }
+.hero-name {
+  font-size: min(14.5vw, 26svh);
+  line-height: .96;
+  letter-spacing: -.052em;
+}
+.hero-name-track, .hero-name-run {
+  display: flex;
+  width: max-content;
+}
+.hero-name-track {
+  animation: hero-name-loop 27s linear infinite;
+}
+.hero-name-item {
+  flex: none;
+  white-space: nowrap;
+  padding-inline-end: .24em;
+}
+/* Each half is identical, so advancing by one run wraps at the same glyph. */
+@keyframes hero-name-loop {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+#top[data-in='false'] .hero-name-track, .page-hidden .hero-name-track {
+  animation-play-state: paused;
 }
 
 .fig-mask {
@@ -424,7 +441,9 @@ input[type='range']::-moz-range-thumb {
     transition-delay: 0ms !important;
   }
   .grain { animation: none; }
-  .hero-identity { --nx: 0; }
+  .hero-name-track { animation: none; width: 100%; justify-content: center; }
+  .hero-name-item { padding-inline-end: 0; }
+  .hero-name-run + .hero-name-run, .hero-name-item + .hero-name-item { display: none; }
   .hero-figure { --nx: 0; --ny: 0; --rt: 0px !important; }
   .magnetic-write { transform: none !important; }
   .project-floater { top: 25vh; right: 6vw; left: auto; transform: none !important; }

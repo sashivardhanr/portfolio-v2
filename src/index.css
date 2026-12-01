@@ -290,6 +290,15 @@ html.has-probe .probe-hud {
 }
 
 /* ───────── Hero ───────── */
+/* The inline transform centers the portrait and carries its shared light motion.
+   Fade in the original desktop offset as the viewport approaches md. */
+@media (width < 48rem) {
+  .hero-figure {
+    left: clamp(50%, calc(58% + (100vw - 48rem) * 0.5), 58%);
+    translate: clamp(-50%, calc((48rem - 100vw) * 1.5 - 50%), 0px);
+  }
+}
+
 .fig-mask {
   -webkit-mask-image: radial-gradient(ellipse 60% 56% at 50% 46%, #000 36%, transparent 100%);
   mask-image: radial-gradient(ellipse 60% 56% at 50% 46%, #000 36%, transparent 100%);

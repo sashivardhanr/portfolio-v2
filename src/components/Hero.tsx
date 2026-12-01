@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import silhouette from '../assets/silhouette.jpg'
+import portrait from '../assets/sashi-portrait.jpg'
 import { Chars, ML } from './ui'
 import { useLocalLight } from '../lib/hooks'
 import { PROFILE } from '../lib/site'
@@ -16,18 +16,18 @@ export default function Hero() {
 
   return (
     <section ref={hero} id="top" tabIndex={-1} aria-label="Identity" data-in={ready} className="relative h-[100svh] min-h-[640px] w-full overflow-hidden">
-      {/* ── atmosphere: placeholder silhouette, two exposures. The second is only exposed under the probe ── */}
+      {/* ── atmosphere: one portrait, with a second exposure under the Probe ── */}
       <div
         ref={fig}
         className="hero-figure absolute bottom-0 top-0 left-1/2 aspect-[2/3] h-full -translate-x-1/2 md:left-[58%]"
         style={{ transform: 'translate3d(calc(-50% + var(--nx, 0) * -16px), calc(var(--ny, 0) * -10px + var(--rt, 0px) * -0.2), 0)' }}
       >
         <div className="fig-mask absolute inset-0">
-          <img src={silhouette} alt="" className="img-in h-full w-full object-cover" style={{ filter: 'brightness(0.62) contrast(1.15)' }} />
+          <img src={portrait} alt={`Portrait of ${PROFILE.name}`} className="img-in h-full w-full object-cover" style={{ filter: 'brightness(0.62) contrast(1.15)' }} />
         </div>
         <div className="lit-mask absolute inset-0 mix-blend-screen">
           <div className="fig-mask absolute inset-0">
-            <img src={silhouette} alt="Placeholder: a deeply shadowed human silhouette, to be replaced with a personal photograph" className="img-in h-full w-full object-cover" style={{ filter: 'brightness(2.9) contrast(1.45)' }} />
+            <img src={portrait} alt="" className="img-in h-full w-full object-cover" style={{ filter: 'brightness(1.25) contrast(1.08)' }} />
           </div>
         </div>
       </div>
@@ -84,10 +84,6 @@ export default function Hero() {
           <span className="cue" aria-hidden="true" />
         </div>
       </div>
-
-      <p className="absolute right-[1.2vw] top-1/2 hidden -translate-y-1/2 font-mono text-[9.5px] uppercase tracking-[0.2em] text-fog/70 [writing-mode:vertical-rl] md:block">
-        Fig. 01 — silhouette · placeholder · replace src/assets/silhouette.jpg
-      </p>
     </section>
   )
 }

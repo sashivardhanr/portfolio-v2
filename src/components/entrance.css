@@ -47,3 +47,31 @@ html.entrance-active .entrance, html.entrance-active .entrance * { cursor: auto 
   background: var(--color-ink);
 }
 .entrance-skip:focus-visible { outline: 1px solid var(--color-fog); outline-offset: -6px; }
+
+/* Google Fonts subset for the Latin words, SIL OFL in public/fonts. */
+@font-face {
+  font-family: 'Entrance Inter Tight';
+  src: url('../assets/fonts/inter-tight-greetings.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 500;
+  font-display: optional;
+}
+
+.entrance[data-variant='refined'] .entrance-word {
+  --word-family: 'Entrance Inter Tight', system-ui;
+  --word-scale: 1;
+  font: 500 calc(clamp(2.75rem, 5.2vw, 5.3rem) * var(--word-scale))/1.45 var(--word-family), sans-serif;
+  transform: translateY(var(--optical-offset, 0));
+}
+.entrance[data-variant='refined'] {
+  & .entrance-word:lang(te) { --word-family: 'Kohinoor Telugu', 'Noto Sans Telugu', 'Nirmala UI'; --word-scale: .84; --optical-offset: -.15em; }
+  & .entrance-word:lang(hi) { --word-family: 'Kohinoor Devanagari', 'Noto Sans Devanagari', 'Nirmala UI'; --word-scale: .93; --optical-offset: .08em; }
+  & .entrance-word:lang(ta) { --word-family: 'Tamil Sangam MN', 'Noto Sans Tamil', 'Nirmala UI'; --word-scale: .85; --optical-offset: .16em; }
+  & .entrance-word:lang(kn) { --word-family: 'Kannada Sangam MN', 'Noto Sans Kannada', 'Nirmala UI'; --word-scale: .84; --optical-offset: -.12em; }
+  & .entrance-word:lang(ml) { --word-family: 'Malayalam Sangam MN', 'Noto Sans Malayalam', 'Nirmala UI'; --word-scale: .84; --optical-offset: .15em; }
+  & .entrance-word:lang(ja) { --word-family: 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP'; --word-scale: .78; }
+  & .entrance-word:lang(zh) { --word-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC'; --word-scale: .84; }
+  & .entrance-word:lang(ko) { --word-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR'; --word-scale: .85; --optical-offset: .06em; }
+  & .entrance-word:lang(ar) { --word-family: 'Geeza Pro', 'Noto Sans Arabic', Tahoma; --word-scale: .98; }
+  & .entrance-skip:focus-visible { outline: none; text-decoration: underline; text-underline-offset: .3em; }
+}

@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
-import { greetings, liftCurtain, type Variant } from '../lib/entrance'
+import { curtainDuration, greetings, liftCurtain, type Variant } from '../lib/entrance'
 import './entrance.css'
 
 export default function Entrance({ variant, release, finish }: {
@@ -16,8 +16,8 @@ export default function Entrance({ variant, release, finish }: {
     const start = performance.now()
     const root = document.documentElement
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-    const curtainMs = variant === 'short' ? 520 : 600
-    const total = sequence.reduce((sum, entry) => sum + entry[2], curtainMs)
+    const refined = variant === 'refined'
+    const total = sequence.reduce((sum, entry) => sum + entry[2], curtainDuration(variant))
     let animations: Animation[] = []
     let alive = true
     let frame = 0
@@ -31,7 +31,7 @@ export default function Entrance({ variant, release, finish }: {
     root.classList.add('entrance-active')
     skip.current?.focus({ preventScroll: true })
     // Freeze the Latin face for this run, including when the page font arrives late.
-    if (document.fonts?.check('48px "Instrument Serif"') &&
+    if (!refined && document.fonts?.check('48px "Instrument Serif"') &&
         Array.from(document.fonts).some(f => f.family.includes('Instrument Serif') && f.status === 'loaded' && f.style === 'normal')) {
       word.style.setProperty('--entrance-latin', '"Instrument Serif"')
     }
@@ -44,18 +44,25 @@ export default function Entrance({ variant, release, finish }: {
           if (i !== index) {
             word.textContent = text
             word.lang = lang
+            word.dir = lang === 'ar' ? 'rtl' : 'ltr'
             index = i
           }
-          word.style.opacity = String(Math.max(0, Math.min(1, i ? elapsed / 45 : 1, (duration - elapsed) / 45)))
+          const final = i === sequence.length - 1
+          const fade = refined ? 18 : 45
+          const attack = i ? elapsed / fade : 1
+          const decay = refined && final ? 1 : (duration - elapsed) / fade
+          word.style.opacity = String(Math.max(0, Math.min(1, attack, decay)))
           frame = requestAnimationFrame(tick)
           return
         }
         elapsed -= duration
       }
-      word.style.opacity = '0'
+      word.style.opacity = refined ? '1' : '0'
       release()
       try {
-        animations = liftCurtain(sheet.current!, lip.current!, curtainMs)
+        animations = liftCurtain(sheet.current!, lip.current!, variant)
+        if (refined) animations.push(word.animate([{ opacity: 1 }, { opacity: 0 }],
+          { duration: 100, easing: 'ease-out', fill: 'forwards' }))
         Promise.all(animations.map(a => a.finished)).then(done, done)
       } catch { done() }
     }
@@ -84,7 +91,7 @@ export default function Entrance({ variant, release, finish }: {
     }
   }, [variant, release, finish])
 
-  return <div className="entrance" role="dialog" aria-modal="true" aria-label="Welcome">
+  return <div className="entrance" data-variant={variant} role="dialog" aria-modal="true" aria-label="Welcome">
     <div className="entrance-sheet" ref={sheet}>
       <svg ref={lip} className="entrance-lip" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 0H100V2Q50 198 0 2Z" fill="currentColor" />

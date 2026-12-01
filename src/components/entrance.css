@@ -1,0 +1,49 @@
+html.entrance-active { overflow: hidden; }
+.entrance {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  overflow: hidden;
+  touch-action: none;
+}
+html.entrance-active .entrance, html.entrance-active .entrance * { cursor: auto !important; }
+.entrance-sheet {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--color-ink);
+  color: var(--color-ink);
+  will-change: transform;
+}
+.entrance-lip {
+  position: absolute;
+  top: calc(100% - 1px);
+  width: 100%;
+  height: clamp(30px, 7vmin, 78px);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+.entrance-word {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 2em;
+  color: var(--color-bone);
+  font: 400 clamp(2.5rem, 5vw, 5rem)/1.5 var(--entrance-latin, Georgia), serif;
+  white-space: nowrap;
+}
+.entrance-word:lang(te) { font-family: 'Telugu Sangam MN', 'Kohinoor Telugu', 'Noto Sans Telugu', 'Nirmala UI', sans-serif; font-size: clamp(2rem, 4.1vw, 4.1rem); }
+.entrance-word:lang(hi) { transform: translateY(.08em); font-family: 'Kohinoor Devanagari', 'Noto Sans Devanagari', 'Nirmala UI', sans-serif; }
+.entrance-word:lang(ja) { font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif; font-size: clamp(2rem, 4vw, 4rem); }
+.entrance-skip {
+  position: absolute;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  min-height: 44px;
+  padding: 0 .9rem;
+  font: 12px/1.5 var(--font-mono);
+  color: var(--color-fog);
+  background: var(--color-ink);
+}
+.entrance-skip:focus-visible { outline: 1px solid var(--color-fog); outline-offset: -6px; }

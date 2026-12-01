@@ -4,15 +4,16 @@ import { Chars, ML } from './ui'
 import { useLocalLight } from '../lib/hooks'
 import { PROFILE } from '../lib/site'
 
-export default function Hero() {
+export default function Hero({ released }: { released: boolean }) {
   const [ready, setReady] = useState(false)
   const hero = useRef<HTMLElement>(null)
   const fig = useRef<HTMLDivElement>(null)
   useLocalLight(fig, hero)
   useEffect(() => {
+    if (!released) return
     const t = setTimeout(() => setReady(true), 150)
     return () => clearTimeout(t)
-  }, [])
+  }, [released])
 
   return (
     <section ref={hero} id="top" tabIndex={-1} aria-label="Identity" data-in={ready} className="relative h-[100svh] min-h-[640px] w-full overflow-hidden">

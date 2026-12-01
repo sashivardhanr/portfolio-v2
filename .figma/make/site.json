@@ -1,0 +1,11 @@
+{
+  "description": "The personal digital space of Sashi Vardhan, an Electronics and Communication Engineering undergraduate exploring electronics, intelligent systems, software and design.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  },
+  "title": "Sashi Vardhan (Arin) — Signals & Systems"
+}

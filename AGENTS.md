@@ -1,13 +1,12 @@
-# figma-make-app
+# Signals & Systems
 
-React + Vite + Tailwind CSS project running inside Figma Make.
+The owner-approved F03 export is tagged `f03-baseline`. Preserve its palette, typography, photographic depth, shared Probe and lighting coordinates, interpolation, scroll choreography, graph, canvas and reduced-motion behavior. Obtain owner approval for visible changes. Use the approved profile in `src/lib/site.ts` and owner-supplied evidence for project claims.
 
-## Development Server
+## Local development
 
-A Vite development server is **already running** on `$PORT` (default 8443). You don't need to start it manually.
+Use Node 22 and pnpm 10.34.3 from `.mise.toml`. Install with `pnpm install --frozen-lockfile`. Run `pnpm run typecheck` and `pnpm run build`. Check which project owns a listening port before starting Vite. Locally, `PORT=8444 FIGMA_DEV_SERVER_HOST=127.0.0.1 pnpm run dev` starts the preview when that port is free. Use the URL Vite prints. Figma Make can manage its own preview process.
 
-- Preview URL: The user can access the running app through the preview panel
-- Hot reload: Changes to source files are reflected immediately
+See [README.md](README.md) for recovery, asset handling and architecture. Keep Figma integration files and the lockfile. Scope edits and formatting to the task. Publishing requires separate authorization.
 
 ## Project Structure
 
@@ -25,7 +24,7 @@ This is the canonical project structure. Start with task-relevant files below. O
 
 - Runtime: React 19 and React DOM 19
 - Styling: Tailwind CSS v4 with the `@tailwindcss/vite` plugin
-- Build tooling: Vite 8, TypeScript 5.7, and `@vitejs/plugin-react`
+- Build tooling: Vite 8, TypeScript 5.9.3 (locked), and `@vitejs/plugin-react`
 - Formatting: oxfmt
 
 ## Styling

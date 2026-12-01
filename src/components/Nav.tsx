@@ -104,23 +104,25 @@ export default function Nav({ active, open, setOpen }: { active: string; open: b
       >
         <div className={`pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-ink/80 to-transparent transition-opacity duration-500 ${solid && !open ? 'opacity-100' : 'opacity-0'}`} />
         <nav aria-label="Primary" className="flex items-center justify-between px-[4vw] py-5 font-mono text-[11px] uppercase tracking-[0.18em]">
-          <a href="#top" onClick={go} inert={open} className="roll-host flex items-center gap-3" aria-label={`${PROFILE.wordmark}, ${PROFILE.name} — home`}>
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
-              <rect x="2.5" y="2.5" width="19" height="19" />
-              <path d="M2.5 21.5L21.5 2.5" />
-              <circle cx="16.5" cy="16.5" r="1.6" fill="currentColor" stroke="none" />
-            </svg>
-            <Roll>{PROFILE.wordmark}</Roll>
-          </a>
+          {active !== 'top' && <>
+            <a href="#top" onClick={go} inert={open} className="roll-host flex items-center gap-3" aria-label={`${PROFILE.wordmark}, ${PROFILE.name} — home`}>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
+                <rect x="2.5" y="2.5" width="19" height="19" />
+                <path d="M2.5 21.5L21.5 2.5" />
+                <circle cx="16.5" cy="16.5" r="1.6" fill="currentColor" stroke="none" />
+              </svg>
+              <Roll>{PROFILE.wordmark}</Roll>
+            </a>
 
-          <div className="hidden items-center gap-3 text-fog lg:flex" aria-hidden="true">
-            <span className="blink inline-block h-1.5 w-1.5 rounded-full bg-ember" />
-            <span>Your time {clock}</span>
-            <span className="text-fog/50">/</span>
-            <span className="text-bone">{chapter ? `${chapter.n} ${chapter.label}` : ''}</span>
-          </div>
+            <div className="hidden items-center gap-3 text-fog lg:flex" aria-hidden="true">
+              <span className="blink inline-block h-1.5 w-1.5 rounded-full bg-ember" />
+              <span>Your time {clock}</span>
+              <span className="text-fog/50">/</span>
+              <span className="text-bone">{chapter ? `${chapter.n} ${chapter.label}` : ''}</span>
+            </div>
+          </>}
 
-          <div className="flex items-center gap-8">
+          <div className={`flex items-center gap-8 ${active === 'top' ? 'ml-auto' : ''}`}>
             <ul inert={open} className="hidden items-center gap-8 md:flex">
               {LINKS.map((l) => (
                 <li key={l.label}>
